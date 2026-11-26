@@ -1,0 +1,416 @@
+/* ==========================================================
+   Giorgi MG — landing 0km
+   Negro: #111111  |  Rojo MG: #c8102e  |  Texto: #1c1c1c  |  Fondo claro: #f5f5f5
+   Tipografía: Montserrat (títulos/botones) + Open Sans (texto), desde Google Fonts.
+   Si hay una fuente oficial de marca, se reemplaza en --font-head.
+   ========================================================== */
+
+:root {
+  --black: #111111;
+  --black-soft: #1d1d1f;
+  --red: #c8102e;
+  --red-dark: #a00d25;
+  --text: #1c1c1c;
+  --muted: #5b6270;
+  --bg-alt: #f5f5f5;
+  --white: #ffffff;
+  --radius-lg: 18px;
+  --radius-md: 12px;
+  --shadow-card: 0 20px 60px -2.5px rgba(0,0,0,.12), 0 6px 19px -1.9px rgba(0,0,0,.07);
+  --container: 1180px;
+  --font-head: 'Montserrat', 'Open Sans', sans-serif;
+  --font-body: 'Open Sans', sans-serif;
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+html, body { overflow-x: hidden; max-width: 100%; }
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  color: var(--text);
+  background: var(--white);
+  -webkit-font-smoothing: antialiased;
+}
+button, a, .mini-nav { touch-action: manipulation; }
+img { max-width: 100%; display: block; }
+h1, h2, h3 { font-family: var(--font-head); margin: 0; }
+p { margin: 0; }
+a { color: var(--red); }
+ul { margin: 0; padding: 0; list-style: none; }
+
+.container { max-width: var(--container); margin: 0 auto; padding: 0 24px; }
+
+/* ---------- Placeholder de imágenes ----------
+   Se muestra el rayado + texto hasta que el JS confirma que la foto cargó
+   (initImagePlaceholders). No ocultar por extensión de archivo: no funciona. */
+[data-placeholder] {
+  position: relative;
+  background: repeating-linear-gradient(45deg, #e4e4e7, #e4e4e7 10px, #efeff1 10px, #efeff1 20px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+[data-placeholder] img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity .25s ease;
+}
+[data-placeholder]::after {
+  content: attr(data-placeholder);
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--black);
+  background: rgba(255,255,255,.82);
+  padding: 8px;
+  pointer-events: none;
+}
+[data-placeholder].is-loaded { background: none; }
+[data-placeholder].is-loaded img { opacity: 1; }
+[data-placeholder].is-loaded::after { content: none; }
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: 15px;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  border-radius: 999px;
+  padding: 15px 26px;
+  transition: background .15s ease, opacity .15s ease, transform .15s ease;
+}
+.btn:active { transform: scale(.98); }
+.btn-primary { background: var(--red); color: var(--white); }
+.btn-primary:hover { background: var(--red-dark); }
+.btn-outline { background: rgba(255,255,255,.08); color: #fff; border: 1.5px solid rgba(255,255,255,.7); backdrop-filter: blur(4px); }
+.btn-outline:hover { background: rgba(255,255,255,.18); }
+.btn-ghost { background: transparent; color: #fff; border: 1.5px solid rgba(255,255,255,.6); }
+.btn-ghost:hover { background: rgba(255,255,255,.1); }
+.btn-small { padding: 10px 18px; font-size: 14px; }
+.btn-block { width: 100%; }
+
+/* ---------- Header ---------- */
+.site-header { position: absolute; top: 0; left: 0; right: 0; z-index: 10; padding: 20px 0; }
+.header-inner { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.header-inner > * { flex-shrink: 0; }
+.logo { height: 44px; width: 180px; border-radius: 6px; }
+.logo img { object-fit: contain; object-position: left center; }
+.logo::after { font-size: 10px; }
+
+/* ---------- Hero ---------- */
+.hero { position: relative; padding: 120px 0 80px; overflow: hidden; color: var(--white); background: var(--black); }
+.hero-bg { position: absolute; inset: 0; }
+.hero-bg::after { content: none; }
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(0,0,0,.78) 0%, rgba(0,0,0,.5) 55%, rgba(0,0,0,.35) 100%);
+}
+.hero-inner {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1.1fr .9fr;
+  gap: 48px;
+  align-items: center;
+}
+.eyebrow {
+  font-family: var(--font-head);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,.75);
+  margin-bottom: 14px;
+}
+.hero-copy h1 { font-size: 50px; line-height: 1.08em; font-weight: 600; }
+.hero-copy h1 .accent { font-weight: 800; color: #fff; box-shadow: inset 0 -.18em 0 var(--red); }
+.hero-sub { margin-top: 18px; font-size: 19px; line-height: 1.45em; max-width: 480px; color: rgba(255,255,255,.9); }
+.hero-cta { margin-top: 24px; }
+
+/* ---------- Lead form ---------- */
+.lead-form-wrap { position: relative; max-width: 360px; width: 100%; margin-left: auto; }
+.lead-form {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+.form-title {
+  color: var(--text);
+  font-size: 17px;
+  line-height: 1.25em;
+  font-weight: 800;
+  margin-bottom: 3px;
+  text-align: center;
+}
+.field { display: block; }
+.field input,
+.field select {
+  width: 100%;
+  font-family: var(--font-body);
+  font-size: 16px; /* en iOS, <16px hace zoom automático al enfocar el campo */
+  color: var(--text);
+  padding: 11px 14px;
+  border: 1px solid #dcdce0;
+  border-radius: var(--radius-md);
+  background: #f7f7f8;
+  outline: none;
+  transition: border-color .15s ease;
+  appearance: none;
+}
+.field select {
+  padding-right: 38px;
+  text-overflow: ellipsis;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8'><path d='M1 1l5 5 5-5' stroke='%23c8102e' stroke-width='2' fill='none' fill-rule='evenodd'/></svg>");
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+}
+.field input:focus,
+.field select:focus { border-color: var(--red); }
+.field select:invalid { color: #6b7280; }
+.hp-field { position: absolute; opacity: 0; height: 0; width: 0; overflow: hidden; pointer-events: none; }
+.lead-form .btn-primary { margin-top: 4px; padding: 13px 24px; }
+.form-status { font-size: 13px; text-align: center; min-height: 16px; }
+.form-status.success { color: #1a7f37; font-weight: 600; }
+.form-status.error { color: #c0392b; font-weight: 600; }
+
+/* ---------- Trust bar ---------- */
+.trust-bar { background: var(--red); color: var(--white); padding: 16px 0; }
+.trust-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 36px;
+  font-family: var(--font-head);
+  font-size: 14px;
+  font-weight: 700;
+}
+.trust-list li::before { content: '✔'; margin-right: 8px; }
+
+/* ---------- Section heading ---------- */
+.section-heading { text-align: center; max-width: 600px; margin: 0 auto 44px; }
+.section-heading h2 { font-size: 36px; font-weight: 800; color: var(--text); }
+.section-heading p { margin-top: 10px; font-size: 16px; color: var(--muted); }
+
+/* ---------- Catálogo: 4 modelos en grilla ---------- */
+.catalog { padding: 84px 0; background: var(--bg-alt); }
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 28px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+.car-card {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+}
+.car-card-body { padding: 24px 26px 26px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
+.card-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.car-card-body h3 { font-size: 28px; font-weight: 800; letter-spacing: -.01em; }
+
+.variant-switch {
+  display: inline-flex;
+  background: #f0f0f2;
+  border-radius: 999px;
+  padding: 3px;
+}
+.variant-switch button {
+  font-family: var(--font-head);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted);
+  background: none;
+  border: none;
+  border-radius: 999px;
+  padding: 8px 14px;
+  cursor: pointer;
+  transition: background .15s ease, color .15s ease;
+}
+.variant-switch button.is-active { background: var(--black); color: #fff; }
+
+.fuel-tag {
+  font-family: var(--font-head);
+  font-size: 12px;
+  font-weight: 700;
+  background: #f0f0f2;
+  color: var(--black);
+  padding: 7px 12px;
+  border-radius: 999px;
+}
+.fuel-tag--ev { background: #e7f6ee; color: #11743f; }
+
+.variant { display: none; flex-direction: column; gap: 10px; }
+.variant.is-active { display: flex; }
+
+.price { font-family: var(--font-head); font-size: 26px; font-weight: 800; color: var(--text); }
+.price span { font-size: 14px; font-weight: 600; color: var(--muted); margin-right: 4px; }
+.version { font-size: 13px; color: var(--muted); margin-top: -6px; }
+
+.checklist li { position: relative; padding-left: 24px; font-size: 14px; line-height: 1.6em; }
+.checklist li::before { content: '✔'; position: absolute; left: 0; color: var(--red); font-size: 13px; }
+
+.finance-note {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--red);
+  background: #fdecef;
+  padding: 7px 12px;
+  border-radius: 999px;
+  width: fit-content;
+  margin-top: 2px;
+}
+.car-card .btn { margin-top: auto; }
+
+/* ---------- Mini galería (dentro de cada card) ---------- */
+.mini-gallery { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: #ececee; flex: none; }
+.mini-gallery-track { display: flex; height: 100%; transition: transform .35s cubic-bezier(.4,0,.2,1); }
+.mini-slide { flex: 0 0 100%; height: 100%; position: relative; }
+.mini-slide img { width: 100%; height: 100%; object-fit: cover; }
+.mini-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(0,0,0,.4);
+  color: #fff;
+  font-size: 17px;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity .2s ease, background .2s ease;
+  z-index: 4;
+}
+.mini-gallery:hover .mini-nav { opacity: 1; }
+.mini-nav:hover { background: rgba(0,0,0,.65); }
+.mini-nav-prev { left: 10px; }
+.mini-nav-next { right: 10px; }
+.mini-gallery-dots {
+  position: absolute;
+  bottom: 10px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  gap: 5px;
+  z-index: 4;
+  pointer-events: none;
+}
+.mini-gallery-dots .dot { width: 6px; height: 6px; border-radius: 3px; background: rgba(255,255,255,.55); transition: width .2s ease, background .2s ease; }
+.mini-gallery-dots .dot.is-active { background: #fff; width: 16px; }
+.mini-gallery--single .mini-nav,
+.mini-gallery--single .mini-gallery-dots { display: none; }
+
+/* ---------- Por qué Giorgi MG ---------- */
+.why { padding: 80px 0; background: var(--white); }
+.why-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.why-item { background: var(--bg-alt); border-radius: var(--radius-lg); padding: 26px 22px; border-top: 3px solid var(--red); }
+.why-item h3 { font-size: 17px; font-weight: 800; margin-bottom: 8px; }
+.why-item p { font-size: 14px; line-height: 1.55em; color: var(--muted); }
+
+/* ---------- CTA final ---------- */
+.final-cta { background: var(--black); color: #fff; text-align: center; padding: 72px 0; }
+.final-cta h2 { font-size: 34px; font-weight: 800; }
+.final-cta p { margin-top: 10px; font-size: 17px; color: rgba(255,255,255,.8); }
+.final-cta-buttons { margin-top: 26px; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+
+/* ---------- Footer ---------- */
+.site-footer { background: #0a0a0a; color: rgba(255,255,255,.8); padding: 44px 0 90px; text-align: center; }
+.footer-cta { font-family: var(--font-head); font-size: 20px; font-weight: 800; color: #fff; }
+.footer-location { margin-top: 8px; font-size: 14px; }
+.footer-links { margin-top: 10px; font-size: 14px; }
+.footer-links a { color: #fff; text-decoration: none; }
+.footer-links a:hover { text-decoration: underline; }
+.footer-legal { margin: 20px auto 0; max-width: 720px; font-size: 11px; line-height: 1.6em; opacity: .6; }
+.footer-copy { margin-top: 12px; font-size: 12px; opacity: .6; }
+
+/* ---------- WhatsApp flotante ---------- */
+.wa-float {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 50;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: #25d366;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 24px rgba(0,0,0,.25);
+  transition: transform .15s ease;
+}
+.wa-float:hover { transform: scale(1.06); }
+
+/* ==========================================================
+   Responsive
+   ========================================================== */
+@media (max-width: 980px) {
+  .hero-inner { grid-template-columns: 1fr; gap: 36px; }
+  .hero-copy { text-align: center; }
+  .hero-sub { margin-left: auto; margin-right: auto; }
+  .lead-form-wrap { margin: 0 auto; }
+  .why-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 680px) {
+  .site-header { padding: 16px 0; }
+  .site-header .btn-outline { display: none; } /* el hero ya tiene su CTA justo abajo */
+  .logo { width: 140px; height: 36px; margin: 0 auto; }
+  .logo img { object-position: center; }
+  .header-inner { justify-content: center; }
+  .hero { padding: 84px 0 50px; }
+  .hero-copy h1 { font-size: 34px; }
+  .hero-sub { font-size: 16px; }
+  .hero-sub br { display: none; }
+  .eyebrow { font-size: 11px; }
+  .lead-form { padding: 18px; }
+  .trust-list { gap: 6px 18px; font-size: 13px; }
+  .section-heading h2 { font-size: 27px; }
+  .catalog, .why { padding: 56px 0; }
+  .card-grid { grid-template-columns: 1fr; gap: 22px; }
+  .car-card-body { padding: 20px; }
+  .car-card-body h3 { font-size: 24px; }
+  .price { font-size: 23px; }
+  .mini-nav { opacity: 1; width: 34px; height: 34px; }
+  .why-grid { grid-template-columns: 1fr; gap: 14px; }
+  .final-cta { padding: 56px 0; }
+  .final-cta h2 { font-size: 26px; }
+  .final-cta-buttons .btn { width: 100%; }
+  .wa-float { right: 14px; bottom: 14px; width: 54px; height: 54px; }
+}
+
+@media (max-width: 380px) {
+  .container { padding: 0 16px; }
+  .hero-copy h1 { font-size: 30px; }
+  .card-head { flex-wrap: wrap; }
+  .variant-switch button { padding: 7px 11px; }
+}

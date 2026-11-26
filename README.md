@@ -1,0 +1,59 @@
+# Giorgi MG — landing 0km
+
+Landing en HTML/CSS/JS plano (sin framework) para venta de 0km MG con financiación propia.
+Misma base técnica que la landing de Plan Ovalo. Datos de modelos y precios tomados de https://www.giorgimg.com/.
+
+## Estructura
+
+```
+index.html              Toda la landing (hero + form, 4 modelos, por qué Giorgi, CTA final, footer)
+css/style.css           Estilos (negro + rojo MG, Montserrat / Open Sans)
+js/main.js              UTMs, envío del formulario, selector Nafta/Hybrid+, mini-galerías
+assets/images/          Logos y fotos (ver tabla)
+sheets-apps-script.js   Código para Google Apps Script (leads → Google Sheet de Giorgi MG)
+```
+
+Para verla: abrí `index.html` en el navegador.
+
+## Imágenes
+
+Poné los archivos con estos nombres exactos en `assets/images/`. Mientras falte una, se ve un rayado con
+el texto de qué va ahí; apenas el archivo existe, el placeholder desaparece solo.
+
+| Archivo | Dónde se usa | Tamaño sugerido |
+|---|---|---|
+| `logo-giorgi-mg.png` | Header (sobre fondo oscuro → versión blanca, PNG transparente) | 600x150 |
+| `favicon-logo.png` | Ícono de pestaña | 512x512 |
+| `hero-bg.jpg` | Fondo del hero | 1920x1080 |
+| `model-mg3-1.jpg` a `-5.jpg` | Galería MG3 | 1200x900 (4:3) |
+| `model-zs-1.jpg` a `-5.jpg` | Galería ZS | 1200x900 (4:3) |
+| `model-hs-1.jpg` a `-5.jpg` | Galería HS | 1200x900 (4:3) |
+| `model-cyberster-1.jpg` a `-5.jpg` | Galería Cyberster | 1200x900 (4:3) |
+
+Se pueden poner hasta 10 fotos por modelo copiando un bloque `.mini-slide` en `index.html`.
+
+## Selector Nafta / Hybrid+
+
+MG3 y ZS tienen un selector en la card. Cada motorización es un bloque `.variant` con su precio y specs;
+el botón "Cotizá este modelo" preselecciona en el formulario la motorización que está elegida.
+Los `data-variant` / `data-modelo` tienen que coincidir con los `<option>` del select "Modelo de interés".
+
+## Formulario → Google Sheets
+
+Campos: Nombre, Celular, Email, Ciudad, Modelo de interés, ¿Entregás un usado?, Forma de pago + UTMs (oculto)
+y honeypot anti-spam. Los leads van a una Google Sheet **nueva**, distinta de la de Plan Ovalo:
+seguí el paso a paso de [sheets-apps-script.js](sheets-apps-script.js) y pegá la URL `/exec` en
+`SHEETS_WEBHOOK_URL` de [js/main.js](js/main.js). Hasta entonces el form queda en "modo maqueta".
+
+## Deploy (Cloudflare)
+
+Cada vez que cambies `css/style.css` o `js/main.js`, sumá 1 al `?v=` de ambos en `index.html`
+para que Cloudflare no sirva la versión vieja.
+
+## Pendiente
+
+- Fotos y logo (ver tabla).
+- Datos de financiación propia (tasa, plazos, anticipo, vigencia) si se quieren mostrar en las cards.
+- Confirmar precios (ZS Naftero Luxury figura como "$ 25.900" en giorgimg.com, se asumió U$S).
+- Google Tag Manager / píxel de Meta, si corresponde.
+- Video institucional (se puede reusar la sección de YouTube de Plan Ovalo).

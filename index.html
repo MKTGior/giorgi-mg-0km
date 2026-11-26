@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#111111">
+<title>Giorgi MG | Tu MG 0km con financiación propia</title>
+<meta name="description" content="MG3, ZS, HS y Cyberster 0km en Rosario. Financiación propia, tomamos tu usado. Concesionario oficial Giorgi MG.">
+<link rel="icon" href="assets/images/favicon-logo.png">
+<link rel="apple-touch-icon" href="assets/images/favicon-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Open+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<!-- El "?v=N" de style.css y main.js existe por el Cloudflare delante del sitio: cachea los
+     archivos por horas. Cada vez que se sube un cambio en css/js, sumá 1 a ambos "v="
+     (acá y en el <script> del final) para que se vea sin esperar ni purgar caché. -->
+<link rel="stylesheet" href="css/style.css?v=1">
+</head>
+<body>
+
+<!-- ============ HEADER ============ -->
+<header class="site-header">
+  <div class="container header-inner">
+    <div class="logo" data-placeholder="Logo Giorgi MG (blanco)">
+      <img src="assets/images/logo-giorgi-mg.png" alt="Giorgi MG">
+    </div>
+    <a href="#form" class="btn btn-outline btn-small">Cotizar ahora</a>
+  </div>
+</header>
+
+<!-- ============ HERO + FORM ============ -->
+<section class="hero" id="form">
+  <div class="hero-bg" data-placeholder="Foto hero: gama MG (ZS / HS) panorámica">
+    <img src="assets/images/hero-bg.jpg" alt="Gama MG 0km en Giorgi MG" fetchpriority="high" decoding="async">
+  </div>
+  <div class="hero-overlay"></div>
+
+  <div class="container hero-inner">
+    <div class="hero-copy">
+      <p class="eyebrow">Concesionario oficial MG · Rosario</p>
+      <h1>Tu MG 0km,<br><span class="accent">con financiación propia</span></h1>
+      <p class="hero-sub">Nafteros, híbridos y eléctricos. <br>Elegí tu modelo y te armamos la mejor propuesta.</p>
+      <a href="#modelos" class="btn btn-primary hero-cta">Ver modelos y precios</a>
+    </div>
+
+    <div class="lead-form-wrap">
+      <form class="lead-form" id="leadForm" novalidate>
+        <h2 class="form-title">Recibí tu cotización<br>personalizada ahora</h2>
+
+        <label class="field">
+          <input type="text" name="Nombre" placeholder="Nombre" autocomplete="name" required>
+        </label>
+
+        <label class="field">
+          <input type="tel" name="Celular" placeholder="Celular" autocomplete="tel" required>
+        </label>
+
+        <label class="field">
+          <input type="email" name="Email" placeholder="Email" autocomplete="email" required>
+        </label>
+
+        <label class="field">
+          <input type="text" name="Ciudad" placeholder="Ciudad" autocomplete="address-level2" required>
+        </label>
+
+        <label class="field">
+          <!-- Los value tienen que coincidir con los data-modelo de los botones de cada card -->
+          <select name="Modelo de interés" required>
+            <option value="" disabled selected>Modelo de interés:</option>
+            <option value="MG3 Naftero">MG3 Naftero</option>
+            <option value="MG3 Hybrid+">MG3 Hybrid+</option>
+            <option value="ZS Naftero">ZS Naftero</option>
+            <option value="ZS Hybrid+">ZS Hybrid+</option>
+            <option value="HS Hybrid+">HS Hybrid+</option>
+            <option value="Cyberster">Cyberster (eléctrico)</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <select name="Entrega un usado" required>
+            <option value="" disabled selected>¿Entregás un usado?</option>
+            <option value="Si - quiero tasarlo">Si - quiero tasarlo</option>
+            <option value="No">No</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <select name="Forma de pago" required>
+            <option value="" disabled selected>¿Cómo pensás pagarlo?</option>
+            <option value="Financiado">Financiado</option>
+            <option value="Usado + financiación">Usado + financiación</option>
+            <option value="Contado">Contado</option>
+          </select>
+        </label>
+
+        <input type="hidden" name="UTMs" id="utmsField" value="">
+
+        <!-- honeypot anti-spam: debe quedar vacío -->
+        <div class="hp-field" aria-hidden="true">
+          <label>No completar<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block">Quiero mi cotización</button>
+
+        <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TRUST BAR ============ -->
+<section class="trust-bar">
+  <ul class="container trust-list">
+    <li>Financiación propia</li>
+    <li>Tomamos tu usado</li>
+    <li>Garantía oficial MG</li>
+    <li>Postventa especializada</li>
+  </ul>
+</section>
+
+<!-- ============ MODELOS ============ -->
+<!--
+  Cada modelo es un <article class="car-card">.
+  Si un modelo tiene más de una motorización (MG3 y ZS), lleva:
+    - un .variant-switch con un botón por motorización (data-variant="...")
+    - un .variant por motorización con el mismo data-variant (precio + specs)
+  El JS muestra el .variant elegido y actualiza el data-modelo del botón "Cotizá este modelo"
+  (que tiene que coincidir con un <option> del select del formulario).
+-->
+<section class="catalog" id="modelos">
+  <div class="container">
+    <div class="section-heading">
+      <h2>Elegí tu próximo MG</h2>
+      <p>Cuatro modelos, una sola decisión. Te asesoramos y lo financiamos nosotros.</p>
+    </div>
+
+    <div class="card-grid">
+
+      <!-- ===== MG3 ===== -->
+      <article class="car-card" data-variant-card>
+        <div class="mini-gallery">
+          <div class="mini-gallery-track">
+            <div class="mini-slide" data-placeholder="Foto 1/5: MG3 — unidad"><img loading="lazy" decoding="async" src="assets/images/model-mg3-1.jpg" alt="MG3"></div>
+            <div class="mini-slide" data-placeholder="Foto 2/5: MG3 — producto"><img loading="lazy" decoding="async" src="assets/images/model-mg3-2.jpg" alt="MG3"></div>
+            <div class="mini-slide" data-placeholder="Foto 3/5: MG3 — producto"><img loading="lazy" decoding="async" src="assets/images/model-mg3-3.jpg" alt="MG3"></div>
+            <div class="mini-slide" data-placeholder="Foto 4/5: MG3 — interior"><img loading="lazy" decoding="async" src="assets/images/model-mg3-4.jpg" alt="MG3 interior"></div>
+            <div class="mini-slide" data-placeholder="Foto 5/5: MG3 — interior"><img loading="lazy" decoding="async" src="assets/images/model-mg3-5.jpg" alt="MG3 interior"></div>
+          </div>
+          <button type="button" class="mini-nav mini-nav-prev" aria-label="Foto anterior">&#8249;</button>
+          <button type="button" class="mini-nav mini-nav-next" aria-label="Foto siguiente">&#8250;</button>
+          <div class="mini-gallery-dots"></div>
+        </div>
+        <div class="car-card-body">
+          <div class="card-head">
+            <h3>MG3</h3>
+            <div class="variant-switch" role="tablist" aria-label="Motorización MG3">
+              <button type="button" class="is-active" data-variant="MG3 Hybrid+">Hybrid+</button>
+              <button type="button" data-variant="MG3 Naftero">Nafta</button>
+            </div>
+          </div>
+
+          <div class="variant is-active" data-variant="MG3 Hybrid+">
+            <p class="price"><span>Desde</span> U$S 25.900</p>
+            <p class="version">Versión Luxury · Híbrido etiqueta ECO</p>
+            <ul class="checklist">
+              <li>191 HP combinados · 0 a 100 km/h en 8 s</li>
+              <li>Hasta 43,5 km/l en ciudad</li>
+              <li>7 airbags y asistentes MG Pilot</li>
+              <li>Doble pantalla + CarPlay y Android Auto</li>
+            </ul>
+          </div>
+
+          <div class="variant" data-variant="MG3 Naftero">
+            <p class="price"><span>Desde</span> U$S 21.900</p>
+            <p class="version">Versión 1.5 Luxury · Nafta CVT</p>
+            <ul class="checklist">
+              <li>Motor 1.5 de 114 HP, caja CVT</li>
+              <li>Consumo combinado 5,9 l/100 km</li>
+              <li>Cámara 360° y pantalla de 10,25"</li>
+              <li>6 airbags, ESP y MG Pilot</li>
+            </ul>
+          </div>
+
+          <p class="finance-note">Financiación propia · Tomamos tu usado</p>
+          <button type="button" class="btn btn-primary btn-block js-quote" data-modelo="MG3 Hybrid+">Cotizá este modelo</button>
+        </div>
+      </article>
+
+      <!-- ===== ZS ===== -->
+      <article class="car-card" data-variant-card>
+        <div class="mini-gallery">
+          <div class="mini-gallery-track">
+            <div class="mini-slide" data-placeholder="Foto 1/5: ZS — unidad"><img loading="lazy" decoding="async" src="assets/images/model-zs-1.jpg" alt="MG ZS"></div>
+            <div class="mini-slide" data-placeholder="Foto 2/5: ZS — producto"><img loading="lazy" decoding="async" src="assets/images/model-zs-2.jpg" alt="MG ZS"></div>
+            <div class="mini-slide" data-placeholder="Foto 3/5: ZS — producto"><img loading="lazy" decoding="async" src="assets/images/model-zs-3.jpg" alt="MG ZS"></div>
+            <div class="mini-slide" data-placeholder="Foto 4/5: ZS — interior"><img loading="lazy" decoding="async" src="assets/images/model-zs-4.jpg" alt="MG ZS interior"></div>
+            <div class="mini-slide" data-placeholder="Foto 5/5: ZS — interior"><img loading="lazy" decoding="async" src="assets/images/model-zs-5.jpg" alt="MG ZS interior"></div>
+          </div>
+          <button type="button" class="mini-nav mini-nav-prev" aria-label="Foto anterior">&#8249;</button>
+          <button type="button" class="mini-nav mini-nav-next" aria-label="Foto siguiente">&#8250;</button>
+          <div class="mini-gallery-dots"></div>
+        </div>
+        <div class="car-card-body">
+          <div class="card-head">
+            <h3>ZS</h3>
+            <div class="variant-switch" role="tablist" aria-label="Motorización ZS">
+              <button type="button" class="is-active" data-variant="ZS Hybrid+">Hybrid+</button>
+              <button type="button" data-variant="ZS Naftero">Nafta</button>
+            </div>
+          </div>
+
+          <div class="variant is-active" data-variant="ZS Hybrid+">
+            <p class="price"><span>Desde</span> U$S 27.500</p>
+            <p class="version">Versiones Comfort y Luxury · Full hybrid</p>
+            <ul class="checklist">
+              <li>465 Nm de torque combinado</li>
+              <li>21,3 km/l mixto</li>
+              <li>Baúl XXL de 443 litros</li>
+              <li>Pantalla 12,3", cámara 360° y sunroof</li>
+            </ul>
+          </div>
+
+          <div class="variant" data-variant="ZS Naftero">
+            <p class="price"><span>Desde</span> U$S 23.900</p>
+            <p class="version">Versiones Comfort y Luxury · Nafta CVT</p>
+            <ul class="checklist">
+              <li>1.5 de 114 HP o 1.5 Turbo de 168 HP</li>
+              <li>Baúl XXL de 443 litros</li>
+              <li>12 asistentes MG Pilot</li>
+              <li>Pantalla 12,3", cámara 360° y sunroof</li>
+            </ul>
+          </div>
+
+          <p class="finance-note">Financiación propia · Tomamos tu usado</p>
+          <button type="button" class="btn btn-primary btn-block js-quote" data-modelo="ZS Hybrid+">Cotizá este modelo</button>
+        </div>
+      </article>
+
+      <!-- ===== HS ===== -->
+      <article class="car-card">
+        <div class="mini-gallery">
+          <div class="mini-gallery-track">
+            <div class="mini-slide" data-placeholder="Foto 1/5: HS Hybrid+ — unidad"><img loading="lazy" decoding="async" src="assets/images/model-hs-1.jpg" alt="MG HS Hybrid+"></div>
+            <div class="mini-slide" data-placeholder="Foto 2/5: HS Hybrid+ — producto"><img loading="lazy" decoding="async" src="assets/images/model-hs-2.jpg" alt="MG HS Hybrid+"></div>
+            <div class="mini-slide" data-placeholder="Foto 3/5: HS Hybrid+ — producto"><img loading="lazy" decoding="async" src="assets/images/model-hs-3.jpg" alt="MG HS Hybrid+"></div>
+            <div class="mini-slide" data-placeholder="Foto 4/5: HS Hybrid+ — interior"><img loading="lazy" decoding="async" src="assets/images/model-hs-4.jpg" alt="MG HS Hybrid+ interior"></div>
+            <div class="mini-slide" data-placeholder="Foto 5/5: HS Hybrid+ — interior"><img loading="lazy" decoding="async" src="assets/images/model-hs-5.jpg" alt="MG HS Hybrid+ interior"></div>
+          </div>
+          <button type="button" class="mini-nav mini-nav-prev" aria-label="Foto anterior">&#8249;</button>
+          <button type="button" class="mini-nav mini-nav-next" aria-label="Foto siguiente">&#8250;</button>
+          <div class="mini-gallery-dots"></div>
+        </div>
+        <div class="car-card-body">
+          <div class="card-head">
+            <h3>HS</h3>
+            <span class="fuel-tag">Hybrid+</span>
+          </div>
+          <div class="variant is-active">
+            <p class="price"><span>Desde</span> U$S 33.900</p>
+            <p class="version">Versión Luxury · Full hybrid</p>
+            <ul class="checklist">
+              <li>221 HP combinados · 0 a 100 km/h en 7,9 s</li>
+              <li>Consumo combinado 5,5 l/100 km</li>
+              <li>Dos pantallas de 12,3" y techo panorámico</li>
+              <li>Asientos calefaccionados y ventilados</li>
+            </ul>
+          </div>
+          <p class="finance-note">Financiación propia · Tomamos tu usado</p>
+          <button type="button" class="btn btn-primary btn-block js-quote" data-modelo="HS Hybrid+">Cotizá este modelo</button>
+        </div>
+      </article>
+
+      <!-- ===== CYBERSTER ===== -->
+      <article class="car-card">
+        <div class="mini-gallery">
+          <div class="mini-gallery-track">
+            <div class="mini-slide" data-placeholder="Foto 1/5: Cyberster — unidad"><img loading="lazy" decoding="async" src="assets/images/model-cyberster-1.jpg" alt="MG Cyberster"></div>
+            <div class="mini-slide" data-placeholder="Foto 2/5: Cyberster — producto"><img loading="lazy" decoding="async" src="assets/images/model-cyberster-2.jpg" alt="MG Cyberster"></div>
+            <div class="mini-slide" data-placeholder="Foto 3/5: Cyberster — producto"><img loading="lazy" decoding="async" src="assets/images/model-cyberster-3.jpg" alt="MG Cyberster"></div>
+            <div class="mini-slide" data-placeholder="Foto 4/5: Cyberster — interior"><img loading="lazy" decoding="async" src="assets/images/model-cyberster-4.jpg" alt="MG Cyberster interior"></div>
+            <div class="mini-slide" data-placeholder="Foto 5/5: Cyberster — interior"><img loading="lazy" decoding="async" src="assets/images/model-cyberster-5.jpg" alt="MG Cyberster interior"></div>
+          </div>
+          <button type="button" class="mini-nav mini-nav-prev" aria-label="Foto anterior">&#8249;</button>
+          <button type="button" class="mini-nav mini-nav-next" aria-label="Foto siguiente">&#8250;</button>
+          <div class="mini-gallery-dots"></div>
+        </div>
+        <div class="car-card-body">
+          <div class="card-head">
+            <h3>Cyberster</h3>
+            <span class="fuel-tag fuel-tag--ev">100% eléctrico</span>
+          </div>
+          <div class="variant is-active">
+            <p class="price"><span>Desde</span> U$S 130.000</p>
+            <p class="version">Versión Deluxe AWD · Roadster deportivo</p>
+            <ul class="checklist">
+              <li>535 HP · 0 a 100 km/h en 3,7 s</li>
+              <li>446 km de autonomía (WLTP)</li>
+              <li>Carga rápida 10-80% en 38 min</li>
+              <li>Doble motor, tracción integral</li>
+            </ul>
+          </div>
+          <p class="finance-note">Financiación propia · Tomamos tu usado</p>
+          <button type="button" class="btn btn-primary btn-block js-quote" data-modelo="Cyberster">Cotizá este modelo</button>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ POR QUÉ GIORGI MG ============ -->
+<section class="why">
+  <div class="container">
+    <div class="section-heading">
+      <h2>¿Por qué comprar en Giorgi MG?</h2>
+    </div>
+    <div class="why-grid">
+      <div class="why-item">
+        <h3>Financiación propia</h3>
+        <p>Sin vueltas ni bancos de por medio: armamos la financiación a tu medida.</p>
+      </div>
+      <div class="why-item">
+        <h3>Tu usado vale</h3>
+        <p>Lo tasamos en el momento y lo tomamos como parte de pago.</p>
+      </div>
+      <div class="why-item">
+        <h3>Postventa especializada</h3>
+        <p>Taller oficial MG con técnicos capacitados y repuestos originales.</p>
+      </div>
+      <div class="why-item">
+        <h3>Garantía oficial</h3>
+        <p>Todo el respaldo de MG en tu 0km desde el primer día.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA FINAL ============ -->
+<section class="final-cta">
+  <div class="container">
+    <h2>¿Listo para manejar tu MG?</h2>
+    <p>Dejanos tus datos y un asesor te contacta con tu cotización.</p>
+    <div class="final-cta-buttons">
+      <a href="#form" class="btn btn-primary">Quiero mi cotización</a>
+      <a href="https://api.whatsapp.com/send?phone=5493416575777&amp;text=Hola!%20Quisiera%20cotizar%20un%20MG%200km." class="btn btn-ghost js-whatsapp" target="_blank" rel="noopener">Escribinos por WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p class="footer-cta">Giorgi MG</p>
+    <p class="footer-location">Av. Carballo 816 · Rosario, Santa Fe</p>
+    <p class="footer-links">
+      <a href="https://api.whatsapp.com/send?phone=5493416575777" target="_blank" rel="noopener">WhatsApp 341-6575777</a>
+      ·
+      <a href="https://www.instagram.com/giorgi.mg_/" target="_blank" rel="noopener">Instagram</a>
+      ·
+      <a href="https://www.giorgimg.com/" target="_blank" rel="noopener">giorgimg.com</a>
+    </p>
+    <p class="footer-legal">Precios expresados en dólares estadounidenses, de referencia y sujetos a modificación sin previo aviso. Financiación sujeta a aprobación crediticia. Imágenes ilustrativas. El fabricante puede modificar especificaciones y equipamiento sin previo aviso.</p>
+    <p class="footer-copy">© 2026 Giorgi MG · Todos los derechos reservados.</p>
+  </div>
+</footer>
+
+<!-- Botón flotante de WhatsApp (Ventas) -->
+<a class="wa-float js-whatsapp" href="https://api.whatsapp.com/send?phone=5493416575777&amp;text=Hola!%20Quisiera%20cotizar%20un%20MG%200km." target="_blank" rel="noopener" aria-label="Escribinos por WhatsApp">
+  <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path fill="#fff" d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.4.7 4.7 1.9 6.7L3 29l6.9-2.2c1.9 1 4 1.6 6.1 1.6 7 0 12.7-5.7 12.7-12.7S23 3 16 3zm0 23.2c-2 0-3.9-.6-5.5-1.6l-.4-.2-4.1 1.3 1.3-4-.3-.4c-1.1-1.7-1.7-3.6-1.7-5.6C5.3 9.7 10.1 5 16 5s10.7 4.8 10.7 10.6S21.9 26.2 16 26.2zm5.9-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.3-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.7 5 .8.3 1.4.5 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg>
+</a>
+
+<script src="js/main.js?v=1"></script>
+</body>
+</html>
