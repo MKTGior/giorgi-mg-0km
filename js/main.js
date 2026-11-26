@@ -113,6 +113,7 @@ function wireForm() {
         body: JSON.stringify(data),
       });
 
+      trackLead(data);
       form.reset();
       setStatus(status, "¡Listo! Un asesor te va a contactar en breve con tu cotización.", "success");
     } catch (err) {
@@ -122,6 +123,25 @@ function wireForm() {
     }
   });
 }
+
+// Conversión: evento "generate_lead" al dataLayer (para GTM / GA4 / Google Ads)
+// y "Lead" al Meta Pixel (si está configurado). No se manda ningún dato personal.
+function trackLead(data) {
+  const modelo = data["Modelo de interés"] || "";
+  window.dataLayer = window.dataLayer || [];
+  window.dataLayer.push({ event: "generate_lead", form_id: "leadForm", modelo_interes: modelo });
+  if (typeof window.fbq === "function") {
+    window.fbq("track", "Lead", { content_name: modelo });
+  }
+}
+
+// Clicks a WhatsApp (botón flotante y CTA final) como evento de contacto
+document.addEventListener("click", (e) => {
+  if (!e.target.closest(".js-whatsapp")) return;
+  window.dataLayer = window.dataLayer || [];
+  window.dataLayer.push({ event: "whatsapp_click" });
+  if (typeof window.fbq === "function") window.fbq("track", "Contact");
+});
 
 function setStatus(el, msg, cls) {
   if (!el) return;

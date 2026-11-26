@@ -107,7 +107,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 .site-header { position: absolute; top: 0; left: 0; right: 0; z-index: 10; padding: 20px 0; }
 .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .header-inner > * { flex-shrink: 0; }
-.logo { height: 44px; width: 180px; border-radius: 6px; }
+.logo { height: 50px; width: 170px; }
 .logo img { object-fit: contain; object-position: left center; }
 .logo::after { font-size: 10px; }
 
@@ -384,7 +384,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 @media (max-width: 680px) {
   .site-header { padding: 16px 0; }
   .site-header .btn-outline { display: none; } /* el hero ya tiene su CTA justo abajo */
-  .logo { width: 140px; height: 36px; margin: 0 auto; }
+  .logo { width: 140px; height: 42px; margin: 0 auto; }
   .logo img { object-position: center; }
   .header-inner { justify-content: center; }
   .hero { padding: 84px 0 50px; }

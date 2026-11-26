@@ -1,6 +1,6 @@
 # Giorgi MG — landing 0km
 
-Landing en HTML/CSS/JS plano (sin framework) para venta de 0km MG con financiación propia.
+Landing en HTML/CSS/JS plano (sin framework) para venta de 0km MG con financiación exclusiva.
 Misma base técnica que la landing de Plan Ovalo. Datos de modelos y precios tomados de https://www.giorgimg.com/.
 
 ## Estructura
@@ -22,8 +22,9 @@ el texto de qué va ahí; apenas el archivo existe, el placeholder desaparece so
 
 | Archivo | Dónde se usa | Tamaño sugerido |
 |---|---|---|
-| `logo-giorgi-mg.png` | Header (sobre fondo oscuro → versión blanca, PNG transparente) | 600x150 |
-| `favicon-logo.png` | Ícono de pestaña | 512x512 |
+| `logo-giorgi-mg.png` ✅ | Header (versión blanca, recortada del original A4) | 1000x297 |
+| `logo-giorgi-mg-negro.png` ✅ | Versión negra (sin uso por ahora, para fondos claros) | 1000x298 |
+| `favicon-logo.png` ✅ | Ícono de pestaña: emblema MG blanco sobre negro | 512x512 |
 | `hero-bg.jpg` | Fondo del hero | 1920x1080 |
 | `model-mg3-1.jpg` a `-5.jpg` | Galería MG3 | 1200x900 (4:3) |
 | `model-zs-1.jpg` a `-5.jpg` | Galería ZS | 1200x900 (4:3) |
@@ -52,8 +53,9 @@ para que Cloudflare no sirva la versión vieja.
 
 ## Pendiente
 
-- Fotos y logo (ver tabla).
-- Datos de financiación propia (tasa, plazos, anticipo, vigencia) si se quieren mostrar en las cards.
-- Confirmar precios (ZS Naftero Luxury figura como "$ 25.900" en giorgimg.com, se asumió U$S).
-- Google Tag Manager / píxel de Meta, si corresponde.
+- Fotos de hero y modelos (ver tabla). Los logos A4 originales quedaron en `logos-originales-no-usar-en-el-sitio/` (no se publica).
+- Datos de financiación exclusiva (tasa, plazos, anticipo, vigencia) si se quieren mostrar en las cards.
+- Precios confirmados en U$S (incluido ZS Naftero Luxury).
+- ID del Meta Pixel: pegarlo en `META_PIXEL_ID` en el `<head>` de index.html. GTM (`GTM-MR9CTXND`, el mismo de giorgimg.com) ya está instalado.
+- Eventos que manda la landing: `generate_lead` (dataLayer) + `Lead` (Pixel) al enviar el form; `whatsapp_click` (dataLayer) + `Contact` (Pixel) al tocar WhatsApp. En GTM hay que crear los activadores/etiquetas que los usen.
 - Video institucional (se puede reusar la sección de YouTube de Plan Ovalo).
