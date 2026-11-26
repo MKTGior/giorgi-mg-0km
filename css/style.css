@@ -113,12 +113,21 @@ ul { margin: 0; padding: 0; list-style: none; }
 
 /* ---------- Hero ---------- */
 .hero { position: relative; padding: 120px 0 80px; overflow: hidden; color: var(--white); background: var(--black); }
+/* Foto del hero (Cyberster en el Monumento): el auto está al centro de la foto.
+   En desktop se agranda un poco anclando a la derecha para que el auto quede corrido
+   a la izquierda, entre el texto y el formulario (si no, el form le tapa la trompa).
+   Si se cambia la foto, revisar este encuadre. */
 .hero-bg { position: absolute; inset: 0; }
 .hero-bg::after { content: none; }
+.hero-bg picture { display: block; width: 100%; height: 100%; }
+.hero-bg img { transform: scale(1.14); transform-origin: 100% 62%; }
 .hero-overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(90deg, rgba(0,0,0,.78) 0%, rgba(0,0,0,.5) 55%, rgba(0,0,0,.35) 100%);
+  /* oscurece arriba/izquierda (donde va el texto) y deja la foto viva abajo/centro, donde está el auto */
+  background:
+    linear-gradient(180deg, rgba(0,0,0,.55) 0%, rgba(0,0,0,.2) 45%, rgba(0,0,0,0) 62%, rgba(0,0,0,.3) 100%),
+    linear-gradient(90deg, rgba(0,0,0,.45) 0%, rgba(0,0,0,.1) 50%, rgba(0,0,0,0) 100%);
 }
 .hero-inner {
   position: relative;
@@ -126,8 +135,9 @@ ul { margin: 0; padding: 0; list-style: none; }
   display: grid;
   grid-template-columns: 1.1fr .9fr;
   gap: 48px;
-  align-items: center;
+  align-items: start;
 }
+.hero-copy { padding-top: 24px; text-shadow: 0 2px 14px rgba(0,0,0,.45); }
 .eyebrow {
   font-family: var(--font-head);
   font-size: 13px;
@@ -373,9 +383,27 @@ ul { margin: 0; padding: 0; list-style: none; }
 /* ==========================================================
    Responsive
    ========================================================== */
+/* Monitores anchos (1500px o más): hero más alto y la foto anclada abajo/derecha, para que
+   el auto entre completo entre el texto y el formulario. */
+@media (min-width: 1500px) {
+  .hero { min-height: min(100vh, 940px); }
+  .hero-bg img { object-position: 50% 100%; transform: scale(1.2); transform-origin: 100% 100%; }
+}
+
 @media (max-width: 980px) {
-  .hero-inner { grid-template-columns: 1fr; gap: 36px; }
-  .hero-copy { text-align: center; }
+  /* Tablet/celular: la foto pasa a ser una franja arriba, alineada abajo (donde está el auto).
+     El texto va sobre el cielo, el auto queda a la vista y el form arranca justo debajo de las ruedas.
+     --band = alto de la franja de foto; --pad-top = padding superior del hero. */
+  .hero { --band: 780px; --pad-top: 120px; background: var(--black); }
+  .hero-bg { bottom: auto; height: var(--band); }
+  .hero-bg img { transform: none; object-position: 50% 100%; }
+  .hero-overlay {
+    bottom: auto;
+    height: var(--band);
+    background: linear-gradient(180deg, rgba(0,0,0,.6) 0%, rgba(0,0,0,.35) 38%, rgba(0,0,0,0) 58%, rgba(0,0,0,0) 85%, rgba(17,17,17,1) 100%);
+  }
+  .hero-inner { grid-template-columns: 1fr; gap: 0; }
+  .hero-copy { text-align: center; padding-top: 0; min-height: calc(var(--band) - var(--pad-top) - 70px); }
   .hero-sub { margin-left: auto; margin-right: auto; }
   .lead-form-wrap { margin: 0 auto; }
   .why-grid { grid-template-columns: repeat(2, 1fr); }
@@ -387,7 +415,7 @@ ul { margin: 0; padding: 0; list-style: none; }
   .logo { width: 140px; height: 42px; margin: 0 auto; }
   .logo img { object-position: center; }
   .header-inner { justify-content: center; }
-  .hero { padding: 84px 0 50px; }
+  .hero { padding: 84px 0 50px; --band: 600px; --pad-top: 84px; }
   .hero-copy h1 { font-size: 34px; }
   .hero-sub { font-size: 16px; }
   .hero-sub br { display: none; }

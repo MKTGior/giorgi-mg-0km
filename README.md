@@ -25,7 +25,8 @@ el texto de qué va ahí; apenas el archivo existe, el placeholder desaparece so
 | `logo-giorgi-mg.png` ✅ | Header (versión blanca, recortada del original A4) | 1000x297 |
 | `logo-giorgi-mg-negro.png` ✅ | Versión negra (sin uso por ahora, para fondos claros) | 1000x298 |
 | `favicon-logo.png` ✅ | Ícono de pestaña: emblema MG blanco sobre negro | 512x512 |
-| `hero-bg.jpg` | Fondo del hero | 1920x1080 |
+| `hero-desktop.jpg` ✅ | Hero en compu (Cyberster en el Monumento, comprimida a 386 KB) | 1920x1080 |
+| `hero-mobile.jpg` ✅ | Hero en celular/tablet: recorte central del auto a resolución completa (213 KB) | 1100x1080 |
 | `model-mg3-1.jpg` a `-5.jpg` | Galería MG3 | 1200x900 (4:3) |
 | `model-zs-1.jpg` a `-5.jpg` | Galería ZS | 1200x900 (4:3) |
 | `model-hs-1.jpg` a `-5.jpg` | Galería HS | 1200x900 (4:3) |
@@ -53,9 +54,16 @@ para que Cloudflare no sirva la versión vieja.
 
 ## Pendiente
 
-- Fotos de hero y modelos (ver tabla). Los logos A4 originales quedaron en `logos-originales-no-usar-en-el-sitio/` (no se publica).
+- Fotos de hero y modelos (ver tabla). Logos A4 y foto de hero originales en `originales-no-usar-en-el-sitio/` (no se publica).
 - Datos de financiación exclusiva (tasa, plazos, anticipo, vigencia) si se quieren mostrar en las cards.
 - Precios confirmados en U$S (incluido ZS Naftero Luxury).
 - ID del Meta Pixel: pegarlo en `META_PIXEL_ID` en el `<head>` de index.html. GTM (`GTM-MR9CTXND`, el mismo de giorgimg.com) ya está instalado.
 - Eventos que manda la landing: `generate_lead` (dataLayer) + `Lead` (Pixel) al enviar el form; `whatsapp_click` (dataLayer) + `Contact` (Pixel) al tocar WhatsApp. En GTM hay que crear los activadores/etiquetas que los usen.
 - Video institucional (se puede reusar la sección de YouTube de Plan Ovalo).
+
+## Encuadre del hero
+
+El auto está al centro de la foto, así que el encuadre se ajusta por tamaño de pantalla en `css/style.css`
+(buscar "Foto del hero"): en compu se agranda anclada a la derecha para que el auto quede entre el texto y el
+formulario; en celular/tablet la foto es una franja arriba (`--band`) con el auto a la vista y el form debajo.
+Si se cambia la foto del hero, hay que revisar ese encuadre.

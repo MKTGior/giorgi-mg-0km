@@ -36,7 +36,7 @@ fbq('track', 'PageView');
 <!-- El "?v=N" de style.css y main.js existe por el Cloudflare delante del sitio: cachea los
      archivos por horas. Cada vez que se sube un cambio en css/js, sumá 1 a ambos "v="
      (acá y en el <script> del final) para que se vea sin esperar ni purgar caché. -->
-<link rel="stylesheet" href="css/style.css?v=1">
+<link rel="stylesheet" href="css/style.css?v=2">
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
@@ -56,8 +56,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <!-- ============ HERO + FORM ============ -->
 <section class="hero" id="form">
-  <div class="hero-bg" data-placeholder="Foto hero: gama MG (ZS / HS) panorámica">
-    <img src="assets/images/hero-bg.jpg" alt="Gama MG 0km en Giorgi MG" fetchpriority="high" decoding="async">
+  <div class="hero-bg" data-placeholder="Foto hero">
+    <picture>
+      <!-- celular/tablet: recorte central a resolución completa (el auto) -->
+      <source media="(max-width: 980px)" srcset="assets/images/hero-mobile.jpg">
+      <img src="assets/images/hero-desktop.jpg" alt="MG Cyberster frente al Monumento a la Bandera, Rosario" fetchpriority="high" decoding="async">
+    </picture>
   </div>
   <div class="hero-overlay"></div>
 
