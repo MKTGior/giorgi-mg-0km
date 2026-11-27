@@ -63,7 +63,7 @@ para que Cloudflare no sirva la versión vieja.
 
 ## Encuadre del hero
 
-El auto está al centro de la foto, así que el encuadre se ajusta por tamaño de pantalla en `css/style.css`
+El encuadre del hero se ajusta por tamaño de pantalla en `css/style.css`
 (buscar "Foto del hero"): en compu la foto va de fondo con negro encima (más oscuro a la izquierda, donde va el
 texto); en celular/tablet la foto es una franja arriba (`--band`), alineada abajo, con los autos a la vista y el form debajo.
 Si se cambia la foto del hero, hay que revisar ese encuadre.
