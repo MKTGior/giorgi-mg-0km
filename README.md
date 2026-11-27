@@ -25,8 +25,8 @@ el texto de qué va ahí; apenas el archivo existe, el placeholder desaparece so
 | `logo-giorgi-mg.png` ✅ | Header (versión blanca, recortada del original A4) | 1000x297 |
 | `logo-giorgi-mg-negro.png` ✅ | Versión negra (sin uso por ahora, para fondos claros) | 1000x298 |
 | `favicon-logo.png` ✅ | Ícono de pestaña: emblema MG blanco sobre negro | 512x512 |
-| `hero-desktop.jpg` ✅ | Hero en compu (Cyberster en el Monumento, comprimida a 386 KB) | 1920x1080 |
-| `hero-mobile.jpg` ✅ | Hero en celular/tablet: recorte central del auto a resolución completa (213 KB) | 1100x1080 |
+| `hero-desktop.jpg` ✅ | Hero en compu (ZS + MG3 + ZS en fila, convertida de PNG 2,8 MB a JPG 211 KB) | 1600x900 |
+| `hero-mobile.jpg` ✅ | Hero en celular/tablet (recortada la calle de abajo para que los autos queden sobre el form, 145 KB) | 1100x800 |
 | `model-mg3-1.jpg` a `-5.jpg` | Galería MG3 | 1200x900 (4:3) |
 | `model-zs-1.jpg` a `-5.jpg` | Galería ZS | 1200x900 (4:3) |
 | `model-hs-1.jpg` a `-5.jpg` | Galería HS | 1200x900 (4:3) |
@@ -64,6 +64,6 @@ para que Cloudflare no sirva la versión vieja.
 ## Encuadre del hero
 
 El auto está al centro de la foto, así que el encuadre se ajusta por tamaño de pantalla en `css/style.css`
-(buscar "Foto del hero"): en compu se agranda anclada a la derecha para que el auto quede entre el texto y el
-formulario; en celular/tablet la foto es una franja arriba (`--band`) con el auto a la vista y el form debajo.
+(buscar "Foto del hero"): en compu la foto va de fondo con negro encima (más oscuro a la izquierda, donde va el
+texto); en celular/tablet la foto es una franja arriba (`--band`), alineada abajo, con los autos a la vista y el form debajo.
 Si se cambia la foto del hero, hay que revisar ese encuadre.
