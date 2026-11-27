@@ -27,8 +27,8 @@ el texto de qué va ahí; apenas el archivo existe, el placeholder desaparece so
 | `favicon-logo.png` ✅ | Ícono de pestaña: emblema MG blanco sobre negro | 512x512 |
 | `hero-desktop.jpg` ✅ | Hero en compu (ZS + MG3 + ZS en fila, convertida de PNG 2,8 MB a JPG 211 KB) | 1600x900 |
 | `hero-mobile.jpg` ✅ | Hero en celular/tablet (recortada la calle de abajo para que los autos queden sobre el form, 145 KB) | 1100x800 |
-| `model-mg3-1.jpg` a `-5.jpg` | Galería MG3 | 1200x900 (4:3) |
-| `model-zs-1.jpg` a `-5.jpg` | Galería ZS | 1200x900 (4:3) |
+| `model-mg3-1.jpg` a `-5.jpg` ✅ | Galería MG3 (frente, atrás, lateral, interior, baúl) | 1200x900 (4:3) |
+| `model-zs-1.jpg` a `-5.jpg` ✅ | Galería ZS (frente, atrás, lateral, interior, baúl) | 1200x900 (4:3) |
 | `model-hs-1.jpg` a `-5.jpg` | Galería HS | 1200x900 (4:3) |
 | `model-cyberster-1.jpg` a `-5.jpg` | Galería Cyberster | 1200x900 (4:3) |
 
@@ -54,7 +54,7 @@ para que Cloudflare no sirva la versión vieja.
 
 ## Pendiente
 
-- Fotos de hero y modelos (ver tabla). Logos A4 y foto de hero originales en `originales-no-usar-en-el-sitio/` (no se publica).
+- Fotos de HS y Cyberster (ver tabla). Logos A4 y foto de hero originales en `originales-no-usar-en-el-sitio/` (no se publica).
 - Datos de financiación exclusiva (tasa, plazos, anticipo, vigencia) si se quieren mostrar en las cards.
 - Precios confirmados en U$S (incluido ZS Naftero Luxury).
 - ID del Meta Pixel: pegarlo en `META_PIXEL_ID` en el `<head>` de index.html. GTM (`GTM-MR9CTXND`, el mismo de giorgimg.com) ya está instalado.
