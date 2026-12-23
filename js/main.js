@@ -6,7 +6,7 @@
 // (ver sheets-apps-script.js y el README). Tiene esta forma:
 // "https://script.google.com/macros/s/AKfycb.../exec"
 // Mientras esté vacía, el formulario valida pero no envía nada ("modo maqueta").
-const SHEETS_WEBHOOK_URL = "";
+const SHEETS_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbyB5YY2-ifasuaZFl-Jwg05oUxWJZ4kv7p_eLTJRsUMauBPr7Nd5ZBGrduhRFoTt3X8YA/exec";
 
 document.addEventListener("DOMContentLoaded", () => {
   captureUTMs();
